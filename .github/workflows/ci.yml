@@ -248,7 +248,7 @@ jobs:
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
             --name "${{ vars.AZURE_VM_NAME }}" \
             --command-id RunShellScript \
-            --scripts "cd /opt/projeto-moda/repo && git fetch -q origin && git show $SHA:deploy/deploy.sh | bash -s -- $AMBIENTE $SHA" \
+            --scripts "cd /opt/projeto-moda/repo && git fetch -q origin && { git show $SHA:deploy/scripts/deploy.sh 2>/dev/null || git show $SHA:deploy/deploy.sh; } | bash -s -- $AMBIENTE $SHA" \
             --query "value[0].message" -o tsv)
           echo "$saida"
           grep -q "concluido" <<< "$saida"

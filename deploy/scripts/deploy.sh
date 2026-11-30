@@ -13,7 +13,7 @@ COMPOSE_FILE="$DIR/compose.$AMBIENTE.yml"
 
 cd "$DIR/repo"
 git fetch --quiet origin
-git show "$TAG:docker-compose.prod.yml" > "$COMPOSE_FILE"
+git show "$TAG:deploy/docker-compose.prod.yml" > "$COMPOSE_FILE"
 
 sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$TAG/" "$ENV_FILE"
 
@@ -29,7 +29,7 @@ fi
 
 # Backup: scripts na versão deste deploy e cron diário às 06h UTC (03h de Brasília)
 for script in backup.sh restaurar.sh; do
-  git show "$TAG:deploy/$script" > "$DIR/$script"
+  git show "$TAG:deploy/scripts/$script" > "$DIR/$script"
   chmod 700 "$DIR/$script"
 done
 mkdir -p "$DIR/backups"
