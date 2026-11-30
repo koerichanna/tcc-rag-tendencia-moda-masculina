@@ -37,7 +37,7 @@ A métrica de origem das respostas é a mais importante para o domínio: o RAG n
 porque cai para as regras locais quando o Gemini falha. Sem essa métrica, uma falha do LLM passaria
 despercebida, já que a API continuaria respondendo 200.
 
-## Alertas (`infra/monitoramento/alertas.yml`)
+## Alertas (`observability/alertas.yml`)
 
 | Alerta | Condição |
 |---|---|
@@ -53,6 +53,19 @@ projeto, acompanhar o painel é suficiente.
 
 ```bash
 docker network create moda_monitor
-cd /opt/projeto-moda/repo/infra/monitoramento
+cd /opt/projeto-moda/repo/observability
 docker compose --env-file /opt/projeto-moda/.env.monitoramento up -d
+```
+
+### Depois da reorganização das pastas (`infra/` → `observability/` e `deploy/caddy/`)
+
+Os compose do monitoramento e do Caddy fixam o nome do projeto (`monitoramento` e `caddy`), então os
+volumes atuais continuam sendo usados. Depois do `git pull` no clone da VM, os contêineres precisam ser
+recriados a partir das pastas novas, porque os arquivos de configuração montados mudaram de lugar:
+
+```bash
+cd /opt/projeto-moda/repo/observability
+docker compose --env-file /opt/projeto-moda/.env.monitoramento up -d --force-recreate
+cd /opt/projeto-moda/repo/deploy/caddy
+docker compose --env-file ../../.env.caddy up -d --force-recreate
 ```

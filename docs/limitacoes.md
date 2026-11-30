@@ -113,8 +113,8 @@ termo com ele mesmo, que é o que o índice permite.
 volatilidade abaixo de 0,35; "esparso" se metade das semanas dos últimos 2 anos está zerada.
 Esses cortes não vêm de literatura nem de dados de venda.
 
-**Mitigação:** estão em constantes no topo de `pipeline/preprocessamento.py`, documentados em
-`data/README.md` e cobertos por testes. Mudar um limiar é trocar um número e rodar o pipeline.
+**Mitigação:** estão em constantes no topo de `apps/backend/pipeline/preprocessamento.py`, documentados em
+`apps/backend/data/README.md` e cobertos por testes. Mudar um limiar é trocar um número e rodar o pipeline.
 
 **Como responder:** "São parâmetros de negócio, e por isso ficaram explícitos e fáceis de ajustar.
 Com dados de venda de uma loja, daria para calibrá-los."
@@ -176,9 +176,9 @@ gerenciados e alta disponibilidade ficaram de fora por custo (assinatura Azure f
 
 **Mitigação:** deploy automatizado pelo GitHub Actions, rollback por workflow, deploys
 serializados, healthchecks, Prometheus e Grafana. A decisão está em
-[adr-001-hospedagem-nuvem.md](adr-001-hospedagem-nuvem.md). Os bancos têm backup diário
-(`deploy/backup.sh`, 7 dias) e um backup automático antes de cada deploy; a restauração é um
-comando (`deploy/restaurar.sh`). Enquanto a cópia no Azure Blob não for configurada, os backups
+[ADR 0001](adr/0001-hospedagem-nuvem.md). Os bancos têm backup diário
+(`deploy/scripts/backup.sh`, 7 dias) e um backup automático antes de cada deploy; a restauração é um
+comando (`deploy/scripts/restaurar.sh`). Enquanto a cópia no Azure Blob não for configurada, os backups
 ficam no disco da própria VM: protegem contra erro humano e migration ruim, mas não contra a perda
 da VM.
 

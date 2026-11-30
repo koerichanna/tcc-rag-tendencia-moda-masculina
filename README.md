@@ -50,28 +50,35 @@ Limitações conhecidas e como foram tratadas em [docs/limitacoes.md](docs/limit
 ## Estrutura
 
 ```
-.github/workflows/     ci.yml (lint, testes, Sonar, imagens, deploy), rollback.yml e
-                       atualizar-trends.yml (coleta semanal do Google Trends)
-data/                  base de tendências e coletas do Google Trends (ver data/README.md)
-pipeline/              coleta e pré-processamento dos dados do Google Trends
-deploy/                script executado na VM e modelos de .env
-docs/                  arquitetura, ADRs, LGPD
-frontend/              aplicação React (servida por Nginx em produção)
-infra/caddy/           proxy reverso com HTTPS
-infra/monitoramento/   Prometheus, Grafana e alertas (ver docs/observabilidade.md)
-tests/                 testes da API, do RAG e da busca vetorial
-e2e/                   testes de interface com Playwright (rodam no CI)
-avaliacao/             conjunto de perguntas e scripts de avaliação do RAG
-main.py                rotas da API
-rag_engine.py          recuperação + síntese da recomendação
-coerencia.py           garante que a resposta do LLM respeite o risco calculado
-vector_db.py / busca.py  busca híbrida no ChromaDB (vetorial + BM25)
-embeddings.py          modelos de embedding (multilíngue em ONNX)
-vinculo.py             vincula cada produto à tendência mais parecida
-ingestion.py           indexa data/market_trends.json no ChromaDB e no PostgreSQL
-models.py / schemas.py modelos SQLAlchemy e schemas Pydantic
-docker-compose.yml     ambiente local
-docker-compose.prod.yml  produção e homologação (imagens do GHCR)
+.github/workflows/       ci.yml (lint, testes, Sonar, imagens, deploy), rollback.yml e
+                         atualizar-trends.yml (coleta semanal do Google Trends)
+apps/
+  backend/               API FastAPI, motor RAG e pipeline de dados (Python)
+    main.py              rotas da API
+    rag_engine.py        recuperação + síntese da recomendação
+    coerencia.py         garante que a resposta do LLM respeite o risco calculado
+    vector_db.py, busca.py  busca híbrida no ChromaDB (vetorial + BM25)
+    embeddings.py        modelos de embedding (multilíngue em ONNX)
+    vinculo.py           vincula cada produto à tendência mais parecida
+    ingestion.py         indexa data/market_trends.json no ChromaDB e no PostgreSQL
+    models.py, schemas.py  modelos SQLAlchemy e schemas Pydantic
+    pipeline/            coleta e pré-processamento dos dados do Google Trends
+    data/                base de tendências e coletas do Google Trends (ver data/README.md)
+    migrations/          versões do schema (Alembic)
+    tests/               testes da API, do RAG e da busca vetorial
+    avaliacao/           conjunto de perguntas e scripts de avaliação do RAG
+    Dockerfile
+  frontend/              aplicação React (servida por Nginx em produção)
+  e2e/                   testes de interface com Playwright (rodam no CI)
+deploy/
+  docker-compose.prod.yml  produção e homologação (imagens do GHCR)
+  scripts/               deploy.sh (executado na VM), backup.sh e restaurar.sh
+  caddy/                 proxy reverso com HTTPS
+  env.*.example          modelos dos .env da VM
+docs/                    arquitetura, avaliação, limitações, LGPD
+  adr/                   registros de decisões técnicas
+observability/           Prometheus, Grafana e alertas (ver docs/observabilidade.md)
+docker-compose.yml       ambiente local
 ```
 
 ## Rodando localmente
@@ -79,14 +86,15 @@ docker-compose.prod.yml  produção e homologação (imagens do GHCR)
 Pré-requisitos: Python 3.11+, Node 20+, PostgreSQL (local ou via Docker).
 
 ```bash
-cp .env.example .env            # ajustar DATABASE_URL e a chave do Gemini
+cp .env.example .env            # na raiz; ajustar DATABASE_URL e a chave do Gemini
 
+cd apps/backend                 # os comandos do backend neste README rodam desta pasta
 python -m venv venv
 venv\Scripts\pip install -r requirements.txt
 venv\Scripts\python ingestion.py           # aplica as migrations e indexa a base de tendências
 venv\Scripts\uvicorn main:app --reload --port 8000
 
-cd frontend
+cd ../frontend
 npm install
 npm run dev                                 # http://localhost:5173
 ```
@@ -126,7 +134,7 @@ Em produção a API não sobe sem `JWT_SECRET` definido.
 
 ## Migrations (Alembic)
 
-O schema do banco é versionado em `migrations/versions/`. A API aplica as migrations pendentes ao
+O schema do banco é versionado em `apps/backend/migrations/versions/`. A API aplica as migrations pendentes ao
 subir (`migrar.py`, chamado pelo Dockerfile); localmente, rode `venv\Scripts\python migrar.py`.
 
 Para mudar um model:
@@ -139,7 +147,7 @@ venv\Scripts\alembic revision --autogenerate -m "descricao da mudanca"
 venv\Scripts\alembic upgrade head
 ```
 
-Desfazer a última: `venv\Scripts\alembic downgrade -1`. O teste `tests/test_migrations.py` falha se
+Desfazer a última: `venv\Scripts\alembic downgrade -1`. O teste `apps/backend/tests/test_migrations.py` falha se
 um model for alterado sem a migration correspondente.
 
 ## Testes
@@ -156,8 +164,8 @@ Os testes usam um banco separado (`moda_test`, criado automaticamente no mesmo s
 Testes de interface (precisam da API e do frontend no ar; no CI rodam no job `e2e`):
 
 ```bash
-pip install -r e2e/requirements.txt && python -m playwright install chromium
-E2E_URL=http://localhost:5173 E2E_ADMIN=<admin> E2E_SENHA=<senha> pytest e2e/
+pip install -r apps/e2e/requirements.txt && python -m playwright install chromium
+E2E_URL=http://localhost:5173 E2E_ADMIN=<admin> E2E_SENHA=<senha> pytest apps/e2e/
 ```
 
 ## Como a recomendação é montada
@@ -183,7 +191,7 @@ parecida da mesma categoria e copia o score dela. O vínculo é refeito a cada i
 
 Azure VM com Docker Compose, imagens publicadas no GitHub Container Registry e deploy pelo
 GitHub Actions via `az vm run-command` (sem SSH). `main` vai para produção e `develop` para
-homologação. Detalhes em [docs/adr-001-hospedagem-nuvem.md](docs/adr-001-hospedagem-nuvem.md).
+homologação. Detalhes em [docs/adr/0001-hospedagem-nuvem.md](docs/adr/0001-hospedagem-nuvem.md).
 
 ## Backup e restauração
 
@@ -191,12 +199,12 @@ O PostgreSQL de cada ambiente roda dentro da VM, então o backup é responsabili
 
 - **Quando:** todo dia às 03h de Brasília (cron em `/etc/cron.d/projeto-moda-backup`) e antes de
   cada deploy, para dar para voltar se uma migration der errado.
-- **Como:** `deploy/backup.sh` roda `pg_dump` no formato custom (comprimido) dentro do contêiner do
+- **Como:** `deploy/scripts/backup.sh` roda `pg_dump` no formato custom (comprimido) dentro do contêiner do
   banco, confere o arquivo com `pg_restore --list` e só então o guarda. As credenciais vêm do
   próprio contêiner; o script não tem senha.
 - **Onde:** `/opt/projeto-moda/backups/<ambiente>-<data>-<hora>.dump`, só o root lê; ficam os
   últimos 7 dias. Log em `/opt/projeto-moda/backups/backup.log`.
-- **Instalação:** automática. O `deploy/deploy.sh` copia `backup.sh` e `restaurar.sh` para
+- **Instalação:** automática. O `deploy/scripts/deploy.sh` copia `backup.sh` e `restaurar.sh` para
   `/opt/projeto-moda/` e grava o cron a cada deploy.
 - **ChromaDB:** sem backup, porque é reconstruído pelo `ingestion.py` a cada deploy. As tendências
   sugeridas pela IA também ficam no PostgreSQL.
