@@ -1,5 +1,3 @@
-.git
-.github
 venv/
 .venv/
 env/
@@ -15,7 +13,7 @@ coverage.xml
 htmlcov/
 data/chroma_db/
 data/test_chroma/
-frontend/
-docs/
+data/e2e_chroma/
 tests/
+avaliacao/
 *.md

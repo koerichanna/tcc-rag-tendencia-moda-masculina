@@ -1,7 +1,7 @@
 # Dependências dos testes de interface (API + Playwright) travadas, geradas a partir de
-# requirements.txt e e2e/requirements.txt. Para atualizar: uv pip compile requirements.txt
-#   e2e/requirements.txt --universal --python-version 3.11 --generate-hashes --only-binary :all:
-#   -o e2e/requirements.lock
+# apps/backend/requirements.txt e apps/e2e/requirements.txt. Para atualizar (na raiz do repositório):
+#   uv pip compile apps/backend/requirements.txt apps/e2e/requirements.txt --universal
+#   --python-version 3.11 --generate-hashes --only-binary :all: -o apps/e2e/requirements.lock
 
 aiohappyeyeballs==2.7.1 \
     --hash=sha256:065665c041c42a5938ed220bdcd7230f22527fbec085e1853d2402c8a3615d9d \

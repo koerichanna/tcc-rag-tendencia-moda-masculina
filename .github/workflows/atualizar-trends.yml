@@ -34,12 +34,14 @@ jobs:
       # aplicação não é instalado aqui. Versões e hashes travados, e só pacotes já compilados
       # (wheels), para não rodar script de instalação de terceiros.
       - name: Instalar o pytrends
-        run: "pip install --require-hashes --only-binary :all: -r requirements-trends.txt"
+        run: "pip install --require-hashes --only-binary :all: -r apps/backend/requirements-trends.txt"
 
       - name: Coletar no Google Trends
+        working-directory: apps/backend
         run: python -m pipeline.coleta_trends
 
       - name: Recalcular métricas
+        working-directory: apps/backend
         run: python -m pipeline.preprocessamento
 
       - name: Gravar na develop
@@ -47,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw data/market_trends.json
+          git add apps/backend/data/raw apps/backend/data/market_trends.json
           if git diff --cached --quiet; then
             echo "Nada mudou desde a última coleta."
             echo "mudou=false" >> "$GITHUB_OUTPUT"

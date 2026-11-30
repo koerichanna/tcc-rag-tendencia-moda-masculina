@@ -22,16 +22,17 @@ __pycache__/
 htmlcov/
 
 # Banco de dados vetorial e SQLite local
-data/chroma_db/
-data/test_chroma/
+apps/backend/data/chroma_db/
+apps/backend/data/test_chroma/
+apps/backend/data/e2e_chroma/
 *.sqlite3
 *.sqlite
 
 # Frontend (Node / Vite)
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
-frontend/coverage/
+apps/frontend/node_modules/
+apps/frontend/dist/
+apps/frontend/.vite/
+apps/frontend/coverage/
 
 # IDEs e Sistema Operacional
 .vscode/

@@ -1,8 +1,8 @@
 """Testes de interface (Playwright) contra a aplicação rodando de verdade.
 
 Precisam da API e do frontend no ar e de um admin criado (ver o job "e2e" em .github/workflows/ci.yml):
-    E2E_URL=http://localhost:4173 E2E_ADMIN=anna E2E_SENHA=... pytest e2e/
-Sem E2E_URL, os testes são pulados, então `pytest` na raiz do projeto continua funcionando.
+    E2E_URL=http://localhost:4173 E2E_ADMIN=anna E2E_SENHA=... pytest apps/e2e/
+Sem E2E_URL, os testes são pulados.
 E2E_NAVEGADOR escolhe o navegador: "chromium" (padrão, usado no CI) ou "msedge" (Edge instalado).
 """
 import os
