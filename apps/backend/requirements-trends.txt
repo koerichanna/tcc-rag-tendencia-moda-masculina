@@ -1,6 +1,6 @@
-# Dependências travadas (versão exata + hash) da coleta semanal (.github/workflows/atualizar-trends.yml).
-# Para atualizar: uv pip compile com pytrends==<versão> --python-version 3.11
-#   --python-platform x86_64-manylinux_2_28 --generate-hashes --only-binary :all:
+# Dependências travadas (versão exata + hash) da coleta semanal, instaladas na VM (ARM64) por
+# deploy/scripts/coleta.sh. Os hashes cobrem todas as plataformas. Para atualizar:
+#   uv pip compile <arquivo com pytrends==<versão>> --universal --python-version 3.11 --generate-hashes --only-binary :all:
 
 certifi==2026.11.20 \
     --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f \
