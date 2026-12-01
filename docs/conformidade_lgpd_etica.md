@@ -27,12 +27,15 @@ Conforme a LGPD e as [normas do Portfólio](https://github.com/CatolicaSC-Portfo
 - **O sistema NÃO coleta, NÃO processa e NÃO armazena quaisquer dados pessoais de consumidores finais** (nomes, CPFs, e-mails, endereços, cartões de crédito ou histórico biométrico).
 - Os únicos dados manipulados são:
   1. **Dados de Estoque do Lojista:** Nome da peça, categoria, custo médio, preço de venda e quantidade de itens disponíveis;
-  2. **Relatórios e Dados de Mercado:** Tendências públicas agregadas, pesquisas abertas do setor têxtil (WGSN, feiras de moda, redes sociais públicas).
+  2. **Dados de Mercado:** interesse de busca agregado e anônimo do Google Trends (Brasil), coletado
+     semanalmente para 53 termos de moda masculina. O Google Trends não identifica pessoas;
+  3. **Contas de acesso ao sistema:** nome de usuário, senha guardada só como hash, perfil e situação
+     (ativo ou desativado). Não há e-mail, CPF nem outro dado pessoal dos usuários.
 
 ### 2.2 Transparência e Explicabilidade do Modelo
 - O Artigo 20 da LGPD assegura o direito à revisão de decisões automatizadas.
 - O motor RAG deste projeto foi projetado com **arquitetura de explicabilidade**:
-  - Cada recomendação retornada pelo assistente inclui obrigatoriamente a citação da **fonte documental recuperada** (ex.: WGSN, Pitti Uomo, TikTok Trends);
+  - Cada recomendação retornada pelo assistente lista as **fontes das tendências recuperadas** (ex.: "Google Trends Brasil"); tendências sugeridas pelo LLM aparecem como "Sugestão de LLM (não verificada)";
   - A justificativa relaciona a métrica de tendência com o número de unidades em estoque do lojista, eliminando o comportamento de "caixa preta" (*black box*).
 
 ### 2.3 Segurança da Informação e Armazenamento
