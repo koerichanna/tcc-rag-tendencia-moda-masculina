@@ -1,5 +1,7 @@
 # Proxy reverso com HTTPS (Let's Encrypt) compartilhado pelos dois ambientes.
-# Sobe uma vez na VM: docker compose --env-file ../../.env.caddy up -d
+# Sobe uma vez na VM (de dentro de deploy/caddy): docker compose --env-file ../../.env.caddy up -d
+# O nome do projeto fica fixo para reaproveitar os volumes (certificados) de quando a pasta era infra/caddy.
+name: caddy
 
 services:
   caddy:

@@ -47,7 +47,7 @@ services:
       - chroma_data:/app/data/chroma_db
     networks:
       default:
-      # Rede só de monitoramento (infra/monitoramento). Não usar a rede proxy: lá o frontend
+      # Rede só de monitoramento (observability/). Não usar a rede proxy: lá o frontend
       # dos dois ambientes enxergaria dois serviços chamados "backend".
       monitor:
         aliases:

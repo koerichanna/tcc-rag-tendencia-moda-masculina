@@ -2,21 +2,22 @@
 
 Este documento mede as duas metades do consultor: a **recuperação** (o ChromaDB acha a tendência
 certa para a pergunta?) e a **geração** (a resposta do LLM respeita os dados?). Tudo pode ser
-reproduzido com os scripts de `avaliacao/`:
+reproduzido com os scripts de `apps/backend/avaliacao/` (rodar de dentro de `apps/backend`):
 
 ```bash
+cd apps/backend
 python -m avaliacao.avaliar_recuperacao      # ~1 min, sem LLM
 python -m avaliacao.avaliar_respostas 8      # ~15 min, precisa de GOOGLE_API_KEY
 ```
 
-Os números brutos ficam em `avaliacao/resultados/`. Base avaliada: 53 tendências (coleta do
+Os números brutos ficam em `apps/backend/avaliacao/resultados/`. Base avaliada: 53 tendências (coleta do
 Google Trends de 2026-11-11).
 
 ## 1. Recuperação
 
 ### Conjunto de perguntas
 
-`avaliacao/perguntas.json` tem **105 perguntas** no tom de um lojista, cada uma com a tendência (ou
+`apps/backend/avaliacao/perguntas.json` tem **105 perguntas** no tom de um lojista, cada uma com a tendência (ou
 as tendências) que deveria ser recuperada. São três tipos:
 
 | Tipo | Qtd. | O que testa |
@@ -153,7 +154,7 @@ O que os números mostram:
    respostas faltando por falha do Gemini, a diferença é ruído.
 3. **A correção automática não precisou agir nessas amostras:** com contexto, o Gemini nunca
    recomendou uma ação incompatível com o risco (ação coerente 100%). `coerencia.py` funciona como
-   rede de segurança, e os testes de `tests/test_coerencia.py` comprovam que ela corrige quando
+   rede de segurança, e os testes de `apps/backend/tests/test_coerencia.py` comprovam que ela corrige quando
    o modelo erra.
 4. **Os erros que sobram vêm da recuperação.** Os dois riscos errados do `rag_validado` na rodada 2
    ("Calça larga de perna ampla…" e "Calça baggy…") aconteceram porque a primeira tendência

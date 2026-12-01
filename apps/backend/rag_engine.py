@@ -14,8 +14,8 @@ import metricas
 import models
 import vector_db
 
-dotenv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-load_dotenv(dotenv_path)
+# Procura o .env a partir desta pasta e sobe até a raiz do repositório (apps/backend/.env ou ./.env)
+load_dotenv()
 
 logger = logging.getLogger("projeto_moda.rag")
 

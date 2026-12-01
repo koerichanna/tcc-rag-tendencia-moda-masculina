@@ -165,11 +165,11 @@ Requisitos do [Portfólio Directions](https://github.com/CatolicaSC-Portfolio/Th
 | CI/CD | `.github/workflows/ci.yml`: Ruff, Pytest (com PostgreSQL), lint/build do frontend, SonarCloud, imagens no GHCR e deploy na Azure. |
 | Análise estática e segurança | Ruff e Oxlint no pipeline; SonarCloud (`sonar-project.properties`). |
 | Observabilidade | Prometheus coleta `/metrics` das duas APIs (requisições, latência, erros, chamadas e latência do LLM, origem das respostas do RAG); Grafana com painel e alertas. Ver [observabilidade](observabilidade.md). |
-| Ambientes | Desenvolvimento local (`docker-compose.yml`), homologação (`develop`) e produção (`main`) na VM, ver [ADR 001](adr-001-hospedagem-nuvem.md). |
+| Ambientes | Desenvolvimento local (`docker-compose.yml`), homologação (`develop`) e produção (`main`) na VM, ver [ADR 001](adr/0001-hospedagem-nuvem.md). |
 
 ---
 
 ## 6. Execução
 
 Ver [README](../README.md#rodando-localmente) para rodar localmente e o
-[ADR 001](adr-001-hospedagem-nuvem.md) para o deploy.
+[ADR 001](adr/0001-hospedagem-nuvem.md) para o deploy.

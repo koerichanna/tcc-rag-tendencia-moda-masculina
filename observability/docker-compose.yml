@@ -2,6 +2,9 @@
 # Sobe uma vez na VM:
 #   docker network create moda_monitor   (se ainda não existir)
 #   docker compose --env-file /opt/projeto-moda/.env.monitoramento up -d
+# O nome do projeto fica fixo para reaproveitar os volumes (dados do Prometheus e do Grafana) de quando
+# a pasta era infra/monitoramento.
+name: monitoramento
 
 services:
   prometheus:
