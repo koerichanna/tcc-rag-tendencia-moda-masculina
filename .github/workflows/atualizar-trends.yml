@@ -3,66 +3,46 @@ name: Atualizar Google Trends
 # Toda segunda-feira coleta de novo o interesse de busca dos termos da base, recalcula as métricas
 # e grava o resultado na develop. O CI dessa versão roda os testes e publica em homologação; a
 # produção recebe os dados novos no próximo PR develop -> main, como qualquer outra mudança.
+#
+# A coleta roda na VM, não no runner do GitHub: o Google Trends recusa as consultas vindas dos IPs
+# do GitHub Actions. Este workflow só agenda e aciona a VM pelo az vm run-command (o mesmo caminho
+# do deploy, sem SSH). Ver deploy/scripts/coleta.sh e docs/adr/0002-coleta-do-google-trends-na-vm.md.
 on:
   schedule:
     - cron: "0 9 * * 1"  # segunda, 06h de Brasília
   workflow_dispatch:      # botão "Run workflow" na aba Actions
 
 permissions:
-  contents: write  # commit na develop
-  actions: write   # disparar o CI depois do commit
-
-concurrency:
-  group: atualizar-trends
-  cancel-in-progress: false
+  contents: read
+  id-token: write  # login na Azure por OIDC
 
 jobs:
   coleta:
-    name: Coletar e recalcular métricas
+    name: Coletar e recalcular métricas (na VM)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    # Mesmo ambiente do deploy de homologação: a identidade federada da Azure confia nele.
+    environment: staging
+    # Mesma fila do deploy: a VM aceita um run-command por vez.
+    concurrency:
+      group: deploy-vm
+      cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6  # v2.3.1
         with:
-          ref: develop
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      # A coleta e o pré-processamento só precisam do pytrends (que traz o pandas); o resto da
-      # aplicação não é instalado aqui. Versões e hashes travados, e só pacotes já compilados
-      # (wheels), para não rodar script de instalação de terceiros.
-      - name: Instalar o pytrends
-        run: "pip install --require-hashes --only-binary :all: -r apps/backend/requirements-trends.txt"
-
-      - name: Coletar no Google Trends
-        working-directory: apps/backend
-        run: python -m pipeline.coleta_trends
-
-      - name: Recalcular métricas
-        working-directory: apps/backend
-        run: python -m pipeline.preprocessamento
-
-      - name: Gravar na develop
-        id: commit
+      # O script vem da develop (onde a coleta grava). A gravação usa a chave de deploy da VM, e um
+      # push com chave de deploy dispara o CI normalmente (só o push com GITHUB_TOKEN não dispara).
+      - name: Coletar na VM e gravar na develop
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/backend/data/raw apps/backend/data/market_trends.json
-          if git diff --cached --quiet; then
-            echo "Nada mudou desde a última coleta."
-            echo "mudou=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "chore(dados): atualiza coleta semanal do Google Trends ($(date +%F))"
-          git push origin HEAD:develop
-          echo "mudou=true" >> "$GITHUB_OUTPUT"
-
-      # Um push feito com o GITHUB_TOKEN não dispara outros workflows; o workflow_dispatch é a
-      # exceção prevista pelo GitHub, então o CI é chamado explicitamente.
-      - name: Rodar o CI (testes e deploy em homologação)
-        if: steps.commit.outputs.mudou == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ci.yml --ref develop
+          saida=$(az vm run-command invoke \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "${{ vars.AZURE_VM_NAME }}" \
+            --command-id RunShellScript \
+            --scripts "cd /opt/projeto-moda/repo && git fetch -q origin && git show origin/develop:deploy/scripts/coleta.sh | bash" \
+            --query "value[0].message" -o tsv)
+          echo "$saida"
+          grep -q "Coleta concluida" <<< "$saida"
