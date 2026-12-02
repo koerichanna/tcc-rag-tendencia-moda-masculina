@@ -67,5 +67,5 @@ recriados a partir das pastas novas, porque os arquivos de configuração montad
 cd /opt/projeto-moda/repo/observability
 docker compose --env-file /opt/projeto-moda/.env.monitoramento up -d --force-recreate
 cd /opt/projeto-moda/repo/deploy/caddy
-docker compose --env-file ../../.env.caddy up -d --force-recreate
+docker compose --env-file /opt/projeto-moda/.env.caddy up -d --force-recreate
 ```

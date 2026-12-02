@@ -5,7 +5,7 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
-  workflow_dispatch:  # usado pela rotina semanal de dados (atualizar-trends.yml)
+  workflow_dispatch:  # para rodar o CI à mão
 
 permissions:
   contents: read

@@ -51,7 +51,7 @@ Limitações conhecidas e como foram tratadas em [docs/limitacoes.md](docs/limit
 
 ```
 .github/workflows/       ci.yml (lint, testes, Sonar, imagens, deploy), rollback.yml e
-                         atualizar-trends.yml (coleta semanal do Google Trends)
+                         atualizar-trends.yml (aciona a coleta semanal do Google Trends na VM)
 apps/
   backend/               API FastAPI, motor RAG e pipeline de dados (Python)
     main.py              rotas da API
@@ -72,7 +72,7 @@ apps/
   e2e/                   testes de interface com Playwright (rodam no CI)
 deploy/
   docker-compose.prod.yml  produção e homologação (imagens do GHCR)
-  scripts/               deploy.sh (executado na VM), backup.sh e restaurar.sh
+  scripts/               executados na VM: deploy.sh, coleta.sh (Google Trends), backup.sh e restaurar.sh
   caddy/                 proxy reverso com HTTPS
   env.*.example          modelos dos .env da VM
 docs/                    arquitetura, avaliação, limitações, LGPD
