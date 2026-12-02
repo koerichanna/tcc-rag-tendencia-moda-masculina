@@ -15,9 +15,10 @@
   volume absoluto.
 - **Coleta:** `python -m pipeline.coleta_trends` (dependências em `requirements-pipeline.txt`). O
   resultado bruto fica em `raw/google_trends_<data>.csv` e é versionado para a análise ser
-  reproduzível. Coleta atual: `raw/google_trends_2026-11-11.csv` (53 termos × 262 semanas). A coleta
-  anterior, `raw/google_trends_2026-11-10.csv` (10 termos), fica guardada porque os números do pôster
-  vêm dela. Para coletar só alguns termos e juntá-los ao arquivo do dia:
+  reproduzível. Coleta da entrega final: `raw/google_trends_2026-12-01.csv` (53 termos × 262
+  semanas), da qual vêm os números de tendência do pôster. As coletas anteriores ficam guardadas: a de
+  11/11 é a base de `docs/avaliacao_rag.md`, e a de 10/11 (10 termos) é a primeira coleta do projeto.
+  Para coletar só alguns termos e juntá-los ao arquivo do dia:
   `python -m pipeline.coleta_trends "termo 1" "termo 2"`.
 - **Atualização semanal:** o workflow `.github/workflows/atualizar-trends.yml` roda toda segunda-feira
   (06h de Brasília) e aciona a VM, que executa `deploy/scripts/coleta.sh`: coleta todos os termos,
@@ -26,8 +27,9 @@
   ([ADR 0002](../../../docs/adr/0002-coleta-do-google-trends-na-vm.md)). O push dispara o CI, que testa
   e publica em homologação; a produção recebe os dados no próximo PR `develop` → `main`. Também pode
   ser disparado à mão na aba **Actions → Atualizar Google Trends → Run workflow**. Se o Google bloquear
-  a coleta, o workflow falha sem gravar nada e a base continua com a coleta anterior. Os números do pôster e de
-  `docs/avaliacao_rag.md` continuam ligados às coletas de 10 e 11/11/2026, que ficam guardadas.
+  a coleta, o workflow falha sem gravar nada e a base continua com a coleta anterior. Os números do pôster
+  (coleta de 01/12/2026) e de `docs/avaliacao_rag.md` (coleta de 11/11/2026) não mudam com as coletas
+  seguintes, porque os arquivos dessas coletas ficam guardados.
 - **Pré-processamento:** `python -m pipeline.preprocessamento`. Descarta a semana parcial (ainda em
   andamento) e calcula, para cada termo:
 
