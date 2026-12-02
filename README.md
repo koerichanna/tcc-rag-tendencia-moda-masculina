@@ -20,8 +20,18 @@ usadas.
 - **Usuário:** `avaliador.catolica`
 - **Senha:** `adminadmin`
 
-É uma conta de perfil `usuario`: acessa o painel, o consultor RAG, os produtos e as ações de IA,
-mas não a gestão de usuários. Ela existe só para a avaliação e será desativada depois dela.
+É uma conta de perfil `usuario`, criada só em produção: acessa o painel, o consultor RAG, os
+produtos e as ações de IA, mas não a gestão de usuários. Ela existe só para a avaliação e será
+desativada depois dela.
+
+## Vídeo de demonstração
+
+Navegação completa pelo sistema em produção (1min35s): login, painel com o briefing gerado pelo
+Gemini, consultor RAG respondendo a uma pergunta de compra, base de tendências e avaliação de um
+produto do estoque pela IA.
+
+[Assistir ao vídeo](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/releases/download/v1.0.0/moda-inteligente-demonstracao.mp4)
+(anexado à [release v1.0.0](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/releases/tag/v1.0.0))
 
 ## Arquitetura
 
