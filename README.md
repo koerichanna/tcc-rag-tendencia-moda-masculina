@@ -30,7 +30,9 @@ Navegação completa pelo sistema em produção (1min35s): login, painel com o b
 Gemini, consultor RAG respondendo a uma pergunta de compra, base de tendências e avaliação de um
 produto do estoque pela IA.
 
-[Assistir ao vídeo](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/releases/download/v1.0.0/moda-inteligente-demonstracao.mp4)
+https://github.com/user-attachments/assets/af3dbb34-b94d-4e05-a7d5-a5645eb14c36
+
+Se o vídeo não carregar acima: [baixar o vídeo](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/releases/download/v1.0.0/moda-inteligente-demonstracao.mp4)
 (anexado à [release v1.0.0](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/releases/tag/v1.0.0))
 
 ## Arquitetura
