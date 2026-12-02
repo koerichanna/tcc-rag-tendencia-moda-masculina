@@ -17,10 +17,10 @@ function ModalNovoProduto({ onFechar, onSalvo }) {
       await api.criarProduto({
         nome: produto.nome,
         categoria: produto.categoria,
-        preco_medio: parseFloat(produto.preco_medio) || 0,
-        custo_aquisicao: parseFloat(produto.custo_aquisicao) || 0,
-        quantidade_estoque: parseInt(produto.quantidade_estoque) || 0,
-        estoque_minimo: parseInt(produto.estoque_minimo) || 0,
+        preco_medio: Number.parseFloat(produto.preco_medio) || 0,
+        custo_aquisicao: Number.parseFloat(produto.custo_aquisicao) || 0,
+        quantidade_estoque: Number.parseInt(produto.quantidade_estoque, 10) || 0,
+        estoque_minimo: Number.parseInt(produto.estoque_minimo, 10) || 0,
       });
       onSalvo();
     } catch (err) {

@@ -76,7 +76,7 @@ export default function ConsultorRag({ produtos, onAtualizar }) {
       setResultado(await api.consultarRag({
         pergunta: texto,
         categoria: cat || null,
-        produto_id: produtoId ? parseInt(produtoId) : null,
+        produto_id: produtoId ? Number.parseInt(produtoId, 10) : null,
       }));
       onAtualizar();
     } catch (err) {
