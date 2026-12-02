@@ -20,8 +20,9 @@ usadas.
 - **Usuário:** `avaliador.catolica`
 - **Senha:** `adminadmin`
 
-É uma conta de perfil `usuario`: acessa o painel, o consultor RAG, os produtos e as ações de IA,
-mas não a gestão de usuários. Ela existe só para a avaliação e será desativada depois dela.
+É uma conta de perfil `usuario`, criada só em produção: acessa o painel, o consultor RAG, os
+produtos e as ações de IA, mas não a gestão de usuários. Ela existe só para a avaliação e será
+desativada depois dela.
 
 ## Arquitetura
 
